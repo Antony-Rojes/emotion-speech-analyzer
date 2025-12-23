@@ -1,0 +1,11 @@
+venv/
+__pycache__/
+
+uploads/
+data/
+*.wav
+*.mp3
+*.npy
+
+model/*.pkl
+model/*.joblib
