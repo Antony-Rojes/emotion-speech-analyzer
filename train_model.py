@@ -5,6 +5,13 @@ from sklearn.svm import SVC
 from sklearn.preprocessing import LabelEncoder, StandardScaler
 from sklearn.metrics import accuracy_score, classification_report
 import joblib
+from utils.feature_extraction import FEATURE_VERSION
+EXPECTED_FEATURE_VERSION = "mfcc_v1_40_3s"
+if FEATURE_VERSION != EXPECTED_FEATURE_VERSION:
+    raise RuntimeError(
+        f"Feature version mismatch! Expected {EXPECTED_FEATURE_VERSION}, "
+        f"but found {FEATURE_VERSION}. Update FEATURE_VERSION in feature_extraction.py or retrain carefully."
+    )
 MODEL_DIR = "model"
 os.makedirs(MODEL_DIR, exist_ok=True)
 def load_data(x_path="X.npy", y_path="y.npy"):
@@ -35,6 +42,8 @@ def train_and_evaluate():
     joblib.dump(model, os.path.join(MODEL_DIR, "emotion_model.pkl"))
     joblib.dump(scaler, os.path.join(MODEL_DIR, "scaler.pkl"))
     joblib.dump(label_encoder, os.path.join(MODEL_DIR, "label_encoder.pkl"))
-    print("Model, scaler, and label encoder saved successfully in 'model/'.")
+    with open(os.path.join(MODEL_DIR, "feature_version.txt"), "w") as f:
+        f.write(FEATURE_VERSION)
+    print("Model, scaler, label encoder, and feature version saved successfully in 'model/'.")
 if __name__ == "__main__":
     train_and_evaluate()

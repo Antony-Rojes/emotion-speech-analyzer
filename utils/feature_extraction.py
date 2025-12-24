@@ -1,5 +1,13 @@
 import librosa
 import numpy as np
+
+# =====================================================
+# FEATURE EXTRACTION VERSION
+# DO NOT CHANGE without retraining the model
+# =====================================================
+FEATURE_VERSION = "mfcc_v1_40_3s"
+# =====================================================
+
 def extract_features(file_path):
     audio, sample_rate = librosa.load(file_path, duration=3, offset=0.5)
     mfcc = librosa.feature.mfcc(
